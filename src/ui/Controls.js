@@ -91,7 +91,7 @@ export class Controls {
 
     this.blessingModal = document.getElementById('blessing-modal');
     this.btnBlessingClose = document.getElementById('btn-blessing-close');
-    this.inputBlessingTo = document.getElementById('input-blessing-to');
+    this.inputBlessing = document.getElementById('input-blessing-');
     this.inputBlessingBody = document.getElementById('input-blessing-body');
     this.inputBlessingSender = document.getElementById('input-blessing-sender');
     this.inputBlessingFirework = document.getElementById('input-blessing-firework');
@@ -102,9 +102,9 @@ export class Controls {
     this.blessing = sharedTree ? sharedTree.blessing : this._loadBlessing();
     this._preloadBlessingFonts(this.blessing);
 
-    this.themeButtons = new Map();
+    this.themeButns = new Map();
     this.editingGreeting = false;
-    this.savedGreeting = (sharedTree ? sharedTree.greeting : localStorage.getItem(GREETING_STORAGE_KEY)) || DEFAULT_GREETING;
+    this.savedGreeting = (sharedTree ? sharedTree.greeting : localSrage.getItem(GREETING_SRAGE_KEY)) || DEFAULT_GREETING;
 
     this._initGreeting();
     this._initThemeDots();
@@ -115,7 +115,7 @@ export class Controls {
     this.syncModeUI();
     this.syncFullscreenUI();
     this.syncSoundUI();
-    this.sound?.setOnChange?.(() => this.syncSoundUI());
+    this.sound?.senChange?.(() => this.syncSoundUI());
     if (sharedTree) {
       document.body.classList.add('shared-mode');
       this.experience.setTheme(sharedTree.themeId);
@@ -124,34 +124,34 @@ export class Controls {
       this.greetingEl.removeAttribute('title');
       this.greetingEl.removeAttribute('aria-label');
       this.poetryLetter.removeAttribute('title');
-      document.getElementById('photo-edit-actions').classList.add('hidden');
+      document.getElementById('pho-edit-actions').classList.add('hidden');
       const makeTree = document.getElementById('make-own-tree');
       makeTree.href = treeShareUrl();
       makeTree.classList.remove('hidden');
-      for (const photo of sharedTree.photos) {
-        this.experience.photoWall.addPhoto({ id: photo.id, dataUrl: photo.url });
+      for (const pho of sharedTree.phos) {
+        this.experience.phoWall.addPho({ id: pho.id, dataUrl: pho.url });
       }
-      this.refreshPhotoUI();
+      this.refreshPhoUI();
     } else {
-      this.storedPhotosReady = this._loadStoredPhotos();
+      this.sredPhosReady = this._loadSredPhos();
       new TreeShareDialog(() => ({
         greeting: this.savedGreeting,
         blessing: this.blessing,
         themeId: this.experience.themeId,
-        photos: this.experience.photoWall.items.map((photo) => photo.dataUrl),
+        phos: this.experience.phoWall.items.map((pho) => pho.dataUrl),
         captureTree: () => this.experience.captureTreePosterFrame(),
       }));
     }
 
-    this.setToolbarHidden(true);
+    this.setolbarHidden(true);
   }
 
   _loadBlessing() {
     try {
-      const raw = localStorage.getItem(BLESSING_STORAGE_KEY);
+      const raw = localSrage.getItem(BLESSING_SRAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        const to = typeof parsed?.to === 'string' ? parsed.to : DEFAULT_BLESSING.to;
+        const  = typeof parsed?.to === 'string' ? parsed.to : DEFAULT_BLESSING.to;
         const lines = Array.isArray(parsed?.lines)
           ? parsed.lines.filter((s) => typeof s === 'string')
           : DEFAULT_BLESSING.lines;

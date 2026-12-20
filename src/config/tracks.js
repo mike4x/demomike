@@ -1,4 +1,4 @@
-// 3 首可Chuyển bài nhạc Giáng Sinh（C 大调，每小节 8 拍对齐和弦铺底与低音）
+// 3 bài hát Giáng sinh (ở giọng Đô trưởng; mỗi ô nhịp gồm 8 phách, với phần đệm hợp âm và các đường chạy bass được căn chỉnh đồng bộ)
 export const CHRISTMAS_TRACKS = [
   {
     id: 'jingleBells',

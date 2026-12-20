@@ -28,7 +28,7 @@ async function cleanupStaleCaches(cacheStorage) {
         .map((name) => cacheStorage.delete(name))
     );
   } catch {
-    // 忽略旧缓存清理异常
+    // Bỏ qua các ngoại lệ trong quá trình dọn dẹp bộ nhớ đệm cũ
   }
 }
 
@@ -166,7 +166,7 @@ export function createMediaPipeAssetLoader({
             }
           }
         } catch {
-          // 忽略缓存读取异常，回退网络下载
+          // Bỏ qua các ngoại lệ khi đọc bộ nhớ đệm và chuyển sang tải xuống từ mạng.
         }
       }
 
@@ -191,7 +191,7 @@ export function createMediaPipeAssetLoader({
             })
           );
         } catch {
-          // 忽略配额限制等写入异常
+          // Bỏ qua các ngoại lệ khi ghi dữ liệu, chẳng hạn như giới hạn hạn ngạch
         }
       }
       notify(bytes.byteLength, bytes.byteLength);

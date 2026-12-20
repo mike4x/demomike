@@ -1,7 +1,8 @@
 /**
- * Các thiết lập chủ đề và cấu hình bảng màu
- * Mỗi chủ đề bao gồm 5 bảng màu HDR (để nội suy mượt mà bằng shader), một màu cho ngôi sao năm cánh ở trên cùng,
- * một dải màu nền vũ trụ, hiệu ứng sương mù mặt đất, màu sắc cho các dải ruy băng xoắn ốc, cùng với màu sắc cho ngôn ngữ giao diện và các hạt ánh sao.
+ * 主题预设与Chất lượng hình ảnh档位配置
+ * 每个主题包含 5 组 HDR 调色板颜色（供着色器平滑插值）、顶部五角星色彩、
+ * 宇宙背景渐变、地面薄雾、螺旋丝带色、以及界面Lời chúc语与星光粒子色彩。
+ */
 
 export const THEMES = {
   pinkGold: {
@@ -11,11 +12,11 @@ export const THEMES = {
     accent: '#f9dda0',
     accentSoft: 'rgba(249, 221, 160, 0.24)',
     palette: [
-      [2.35, 1.85, 0.96], // 0: Màu vàng sâm panh làm ánh sáng chủ đạo
-      [2.15, 1.18, 1.72], // 1: Tông màu chủ đạo là hồng phấn
-      [3.15, 2.86, 3.00], // 2: Màu trắng hồng ánh ngọc trai làm điểm nhấn
-      [1.65, 0.78, 1.32], // 3: Những tua rua màu đỏ tươi đậm / Khối tích không gian nội thất
-      [3.65, 2.85, 1.65], // 4: Những chùm tia sáng rực rỡ / Các món đồ trang trí lấp lánh
+      [2.35, 1.85, 0.96], // 0: 香槟金主光
+      [2.15, 1.18, 1.72], // 1: 玫瑰粉主色调
+      [3.15, 2.86, 3.00], // 2: 珍珠粉白高光
+      [1.65, 0.78, 1.32], // 3: 深玫红流苏/内体积
+      [3.65, 2.85, 1.65], // 4: 璀璨星芒/金粉彩球
     ],
     starBody: [3.55, 2.26, 0.75],
     starCore: [9.5, 8.6, 6.8],
@@ -38,11 +39,11 @@ export const THEMES = {
     accent: '#9eeeff',
     accentSoft: 'rgba(158, 238, 255, 0.24)',
     palette: [
-      [1.35, 2.30, 2.85], // 0: Xanh Tinh Thể Băng (Màu chủ đạo)
-      [0.95, 2.35, 2.05], // 1: Xanh Lục Lam Cực Quang
-      [2.85, 3.15, 3.45], // 2: Trắng Bạc Tuyết Sương
-      [0.68, 1.28, 2.15], // 3: Xanh Biển Sâu
-      [2.60, 3.55, 3.85], // 4: Xanh Kim Cương Ánh Sao
+      [1.35, 2.30, 2.85], // 0: 冰晶蓝主光
+      [0.95, 2.35, 2.05], // 1: 极光青绿
+      [2.85, 3.15, 3.45], // 2: 霜雪银白
+      [0.68, 1.28, 2.15], // 3: 深海幽蓝
+      [2.60, 3.55, 3.85], // 4: 钻蓝星芒
     ],
     starBody: [1.65, 2.85, 3.85],
     starCore: [8.4, 9.5, 10.2],
@@ -65,11 +66,11 @@ export const THEMES = {
     accent: '#f8d47b',
     accentSoft: 'rgba(248, 212, 123, 0.24)',
     palette: [
-      [2.55, 2.00, 0.88], // 0: Ánh vàng ấm áp
-      [0.82, 2.05, 1.18], // 1: Lá thông xanh lục bảo
-      [3.15, 2.95, 2.35], // 2: Dải ruy băng trắng ấm
-      [0.48, 1.38, 0.76], // 3: Xanh lá thông đậm
-      [3.65, 1.72, 1.15], // 4: Các điểm nhấn màu vàng-đỏ lễ hội
+      [2.55, 2.00, 0.88], // 0: 暖金流光
+      [0.82, 2.05, 1.18], // 1: 祖母绿松针
+      [3.15, 2.95, 2.35], // 2: 暖白丝带
+      [0.48, 1.38, 0.76], // 3: 深邃松绿
+      [3.65, 1.72, 1.15], // 4: 节日金红点缀
     ],
     starBody: [3.65, 2.35, 0.72],
     starCore: [9.8, 8.9, 6.5],
@@ -92,11 +93,11 @@ export const THEMES = {
     accent: '#dbb6ff',
     accentSoft: 'rgba(219, 182, 255, 0.24)',
     palette: [
-      [1.92, 1.42, 2.75], // 0: Sắc Tím Mơ Màng
-      [2.32, 1.15, 2.38], // 1: Tím Đỏ Neon (Neon Magenta)
-      [3.12, 2.76, 3.45], // 2: Tím Tử Đinh Hương Ánh Trăng (Moonlight Lilac)
-      [1.18, 0.72, 2.05], // 3: Tím Chàm Không Gian Sâu (Deep-Space Indigo-Violet)
-      [2.65, 2.35, 3.95], // 4: Kim Cương Tím Thiên Hà (Galactic Violet Diamond)
+      [1.92, 1.42, 2.75], // 0: 梦幻紫罗兰
+      [2.32, 1.15, 2.38], // 1: 霓虹洋红
+      [3.12, 2.76, 3.45], // 2: 月光淡紫
+      [1.18, 0.72, 2.05], // 3: 深空靛紫
+      [2.65, 2.35, 3.95], // 4: 银河紫钻
     ],
     starBody: [2.85, 2.05, 3.65],
     starCore: [9.4, 8.8, 10.2],

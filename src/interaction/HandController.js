@@ -114,13 +114,13 @@ export class HandController {
       await this.video.play();
 
       if (!this.handLandmarker) {
-        this.onStateChange({ active: false, loading: true, progress: 2, message: '加载模型 0%…' });
+        this.onStateChange({ active: false, loading: true, progress: 2, message: 'Tải mô hình 0%…' });
         this.handLandmarker = await this._createLandmarker((pct) => {
           this.onStateChange({
             active: false,
             loading: true,
             progress: pct,
-            message: pct >= 100 ? 'Đang khởi tạo bộ nhận diện cử chỉ…' : `加载模型 ${pct}%…`,
+            message: pct >= 100 ? 'Đang khởi tạo bộ nhận diện cử chỉ…' : `Tải mô hình ${pct}%…`,
           });
         });
       }
@@ -166,7 +166,7 @@ export class HandController {
         const { loaderFile, wasmFile } = await this._resolveWasmFilenames();
         await mediaPipeAssetLoader.loadBundle({ loaderFile, wasmFile });
       } catch {
-        // 静默预加载失败时不干扰主画面与用户交互
+        // Các lỗi tải trước âm thầm không gây ảnh hưởng đến màn hình chính hay sự tương tác của người dùng.
       }
     };
 
@@ -293,7 +293,7 @@ export class HandController {
       return;
     }
 
-    // 视频为镜像预览，lm[9].x 翻转后更符合直觉：手向右移 -> x 为正
+    // Video hiển thị bản xem trước đã được phản chiếu; việc đảo ngược giá trị `lm[9].x` giúp trải nghiệm trở nên trực quan hơn: khi bạn di chuyển tay sang phải, giá trị `x` sẽ trở nên dương.
     const rawX = (0.5 - lm[9].x) * 2;
     const rawY = (lm[9].y - 0.5) * 2;
     const wasDetected = this.handState.detected;
@@ -323,7 +323,7 @@ export class HandController {
     const fingerCount = extendedFingers === 7 ? 3 : extendedFingers === 3 ? 2 : extendedFingers === 1 ? 1 : 0;
     const fireworksLabel = this._trackFireworksGesture(pinchRatio >= 0.36 && !this.isPinching ? fingerCount : 0, now);
 
-    // 手指接近闭合时提前锁住准星，避免Chụm ngón tay动作本身带偏位置。
+    // Hãy cố định tâm ngắm khi các ngón tay của bạn tiến gần đến vị trí khép lại, nhằm tránh việc chính thao tác chụm ngón tay làm lệch vị trí đó.
     const midX = (lm[4].x + lm[8].x) * 0.5;
     const midY = (lm[4].y + lm[8].y) * 0.5;
     const rawPx = Math.max(0, Math.min(1, (1 - midX - 0.10) / 0.80));
@@ -335,7 +335,7 @@ export class HandController {
     this.handState.ndcX = this.handState.pointerX * 2 - 1;
     this.handState.ndcY = 1 - this.handState.pointerY * 2;
 
-    // 计算不受Nắm tay/Xòe bàn tay/Chụm ngón tay影响的手掌刚性骨架尺寸，估算手距离摄像头的远近
+    // Tính toán các kích thước khung xương cố định của bàn tay — không bị ảnh hưởng bởi các trạng thái nắm tay, xòe bàn tay hay chụm ngón tay — đồng thời ước tính khoảng cách giữa bàn tay và máy quay.
     const aspect =
       this.video?.videoWidth && this.video?.videoHeight
         ? this.video.videoWidth / this.video.videoHeight
@@ -436,7 +436,7 @@ export class HandController {
     }
     if (now - this.pendingSince >= 220) {
       this.onModeCommand(targetMode);
-      this.pendingSince = now + 900; // 避免重复触发
+      this.pendingSince = now + 900; // Ngăn chặn kích hoạt lặp lại
     }
   }
 
@@ -454,7 +454,7 @@ export class HandController {
     }
 
     ctx.clearRect(0, 0, c.width, c.height);
-    // 镜像映射手部关键点骨架（视频已通过 CSS scaleX(-1) 零拷贝展示）
+    // Ánh xạ phản chiếu bộ khung các điểm mấu chốt trên bàn tay (được hiển thị thông qua thuộc tính CSS `scaleX(-1)` mà không cần sao chép dữ liệu)
     ctx.strokeStyle = 'rgba(249, 221, 160, 0.88)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();

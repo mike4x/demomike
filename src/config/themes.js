@@ -1,8 +1,7 @@
 /**
- * 主题预设与Chất lượng hình ảnh档位配置
- * 每个主题包含 5 组 HDR 调色板颜色（供着色器平滑插值）、顶部五角星色彩、
- * 宇宙背景渐变、地面薄雾、螺旋丝带色、以及界面Lời chúc语与星光粒子色彩。
- */
+ * Các thiết lập chủ đề và cấu hình bảng màu
+ * Mỗi chủ đề bao gồm 5 bảng màu HDR (để nội suy mượt mà bằng shader), một màu cho ngôi sao năm cánh ở trên cùng,
+ * một dải màu nền vũ trụ, hiệu ứng sương mù mặt đất, màu sắc cho các dải ruy băng xoắn ốc, cùng với màu sắc cho ngôn ngữ giao diện và các hạt ánh sao.
 
 export const THEMES = {
   pinkGold: {
@@ -12,11 +11,11 @@ export const THEMES = {
     accent: '#f9dda0',
     accentSoft: 'rgba(249, 221, 160, 0.24)',
     palette: [
-      [2.35, 1.85, 0.96], // 0: 香槟金主光
-      [2.15, 1.18, 1.72], // 1: 玫瑰粉主色调
-      [3.15, 2.86, 3.00], // 2: 珍珠粉白高光
-      [1.65, 0.78, 1.32], // 3: 深玫红流苏/内体积
-      [3.65, 2.85, 1.65], // 4: 璀璨星芒/金粉彩球
+      [2.35, 1.85, 0.96], // 0: Màu vàng sâm panh làm ánh sáng chủ đạo
+      [2.15, 1.18, 1.72], // 1: Tông màu chủ đạo là hồng phấn
+      [3.15, 2.86, 3.00], // 2: Màu trắng hồng ánh ngọc trai làm điểm nhấn
+      [1.65, 0.78, 1.32], // 3: Những tua rua màu đỏ tươi đậm / Khối tích không gian nội thất
+      [3.65, 2.85, 1.65], // 4: Những chùm tia sáng rực rỡ / Các món đồ trang trí lấp lánh
     ],
     starBody: [3.55, 2.26, 0.75],
     starCore: [9.5, 8.6, 6.8],
